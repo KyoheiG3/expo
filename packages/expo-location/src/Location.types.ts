@@ -407,6 +407,56 @@ export type LocationGeocodedLocation = {
    * The radius of uncertainty for the location, measured in meters.
    */
   accuracy?: number;
+  /**
+   * City name of the address.
+   */
+  city: string | null;
+  /**
+   * Additional city-level information like district name.
+   */
+  district: string | null;
+  /**
+   * Street number of the address.
+   */
+  streetNumber: string | null;
+  /**
+   * Street name of the address.
+   */
+  street: string | null;
+  /**
+   * The state or province associated with the address.
+   */
+  region: string | null;
+  /**
+   * Additional information about administrative area.
+   */
+  subregion: string | null;
+  /**
+   * Localized country name of the address.
+   */
+  country: string | null;
+  /**
+   * Postal code of the address.
+   */
+  postalCode: string | null;
+  /**
+   * The name of the placemark, for example, "Tower Bridge".
+   */
+  name: string | null;
+  /**
+   * Localized (ISO) country code of the address, if available.
+   */
+  isoCountryCode: string | null;
+  /**
+   * The timezone identifier associated with the address.
+   * @platform ios
+   */
+  timezone: string | null;
+  /**
+   * Composed string of the address components, for example, "111 8th Avenue, New York, NY".
+   * @platform android
+   */
+  formattedAddress: string | null;
 };
 
 // @needsAudit

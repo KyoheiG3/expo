@@ -150,16 +150,40 @@ internal class GeocodeResponse(
   @Field var latitude: Double,
   @Field var longitude: Double,
   @Field var accuracy: Float? = null,
-  @Field var altitude: Double? = null
+  @Field var altitude: Double? = null,
+  @Field var city: String?,
+  @Field var district: String?,
+  @Field var streetNumber: String?,
+  @Field var street: String?,
+  @Field var region: String?,
+  @Field var subregion: String?,
+  @Field var country: String?,
+  @Field var postalCode: String?,
+  @Field var name: String?,
+  @Field var isoCountryCode: String?,
+  @Field var timezone: String?,
+  @Field var formattedAddress: String?
 ) : Record, Serializable {
   companion object {
-    fun from(location: Location): GeocodeResponse? {
+    fun from(address: Address): GeocodeResponse? {
       return try {
         GeocodeResponse(
-          latitude = location.latitude,
-          longitude = location.longitude,
-          accuracy = location.accuracy,
-          altitude = location.altitude
+          latitude = address.latitude,
+          longitude = address.longitude,
+          accuracy = null,
+          altitude = null,
+          city = address.locality,
+          district = address.subLocality,
+          streetNumber = address.subThoroughfare,
+          street = address.thoroughfare,
+          region = address.adminArea,
+          subregion = address.subAdminArea,
+          country = address.countryName,
+          postalCode = address.postalCode,
+          name = address.featureName,
+          isoCountryCode = address.countryCode,
+          timezone = null,
+          formattedAddress = constructFormattedAddress(address)
         )
       } catch (e: Exception) {
         if (e is IllegalAccessException || e is InstantiationException) {
@@ -181,7 +205,7 @@ internal class ReverseGeocodeResponse(
   @Field var country: String?,
   @Field var postalCode: String?,
   @Field var name: String?,
-  @Field var isoCountryCode: String,
+  @Field var isoCountryCode: String?,
   @Field var timezone: String?,
   @Field var formattedAddress: String?
 ) : Record, Serializable {

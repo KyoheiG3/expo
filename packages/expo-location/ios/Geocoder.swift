@@ -15,7 +15,18 @@ internal struct Geocoder {
           "latitude": location?.coordinate.latitude,
           "longitude": location?.coordinate.longitude,
           "altitude": location?.altitude,
-          "accuracy": location?.horizontalAccuracy
+          "accuracy": location?.horizontalAccuracy,
+          "city": placemark.locality,
+          "district": placemark.subLocality,
+          "streetNumber": placemark.subThoroughfare,
+          "street": placemark.thoroughfare,
+          "region": placemark.administrativeArea,
+          "subregion": placemark.subAdministrativeArea,
+          "country": placemark.country,
+          "postalCode": placemark.postalCode,
+          "name": placemark.name,
+          "isoCountryCode": placemark.isoCountryCode,
+          "timezone": placemark.timeZone?.identifier
         ]
       }
     } catch {
