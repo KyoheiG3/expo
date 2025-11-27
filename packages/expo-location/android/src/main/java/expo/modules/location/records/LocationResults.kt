@@ -162,7 +162,7 @@ internal class GeocodeResponse(
   @Field var name: String?,
   @Field var isoCountryCode: String?,
   @Field var timezone: String?,
-  @Field var formattedAddress: String?
+  @Field var formattedAddress: String? = null,
 ) : Record, Serializable {
   companion object {
     fun from(address: Address): GeocodeResponse? {
@@ -183,7 +183,7 @@ internal class GeocodeResponse(
           name = address.featureName,
           isoCountryCode = address.countryCode,
           timezone = null,
-          formattedAddress = constructFormattedAddress(address)
+          formattedAddress = null
         )
       } catch (e: Exception) {
         if (e is IllegalAccessException || e is InstantiationException) {
